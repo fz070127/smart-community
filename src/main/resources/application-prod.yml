@@ -1,0 +1,64 @@
+# 云服务器 / Docker 生产配置。启动时加 --spring.profiles.active=prod
+# 数据库密码、JWT 密钥必须通过环境变量或 .env 提供，不要写进仓库。
+server:
+  port: ${SERVER_PORT:8080}
+  tomcat:
+    remoteip:
+      remote-ip-header: X-Forwarded-For
+      protocol-header: X-Forwarded-Proto
+spring:
+  datasource:
+    dynamic:
+      datasource:
+        # 默认值是本机 127.0.0.1（裸机 systemd 直跑的场景）；
+        # Docker Compose 部署时由 docker-compose.yml 显式传入 MYSQL_HOST=mysql。
+        # 不要把这里写成 docker 的服务名，否则裸机启动会 UnknownHostException: mysql。
+        admin:
+          url: jdbc:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3306}/smart_community_admin?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=utf8&useSSL=${MYSQL_SSL:false}&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+          username: ${MYSQL_USERNAME:root}
+          password: ${MYSQL_PASSWORD}
+        property:
+          url: jdbc:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3306}/smart_community_property?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=utf8&useSSL=${MYSQL_SSL:false}&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+          username: ${MYSQL_USERNAME:root}
+          password: ${MYSQL_PASSWORD}
+        resident:
+          url: jdbc:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3306}/smart_community_resident?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=utf8&useSSL=${MYSQL_SSL:false}&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+          username: ${MYSQL_USERNAME:root}
+          password: ${MYSQL_PASSWORD}
+community:
+  jwt:
+    secret: ${JWT_SECRET}
+    expire-hours: ${JWT_EXPIRE_HOURS:24}
+  upload-dir: ${UPLOAD_DIR:/app/uploads}
+  wechat:
+    app-id: ${WX_APPID:wx1bc5cf6b36434d04}
+    app-secret: ${WX_SECRET:}
+    dev-login: ${WX_DEV_LOGIN:false}
+  db:
+    legacy-url: ${MYSQL_LEGACY_URL:}
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD:}
+  sms:
+    # 生产环境的短信配置一律以环境变量为准，这里显式重述一遍：
+    # 部署目录里若残留 application-local.yml，它通过 spring.config.import 引入、
+    # 优先级高于 application.yml，会把 provider 静默覆盖成 demo ——
+    # 表现为接口返回"操作成功"但验证码根本没发出去。profile 文件优先级更高，可挡住这种情况。
+    provider: ${SMS_PROVIDER:auto}
+    access-key-id: ${SMS_ACCESS_KEY_ID:}
+    access-key-secret: ${SMS_ACCESS_KEY_SECRET:}
+    region-id: ${SMS_REGION_ID:cn-hangzhou}
+    endpoint: ${SMS_ENDPOINT:dysmsapi.aliyuncs.com}
+    pnvs-endpoint: ${SMS_PNVS_ENDPOINT:dypnsapi.aliyuncs.com}
+    sign-name: ${SMS_SIGN_NAME:}
+    scheme-name: ${SMS_SCHEME_NAME:}
+    templates:
+      REGISTER: ${SMS_TEMPLATE_REGISTER:}
+      LOGIN: ${SMS_TEMPLATE_LOGIN:}
+      RESET_PASSWORD: ${SMS_TEMPLATE_RESET_PASSWORD:}
+      BIND_PHONE: ${SMS_TEMPLATE_BIND_PHONE:}
+      PASSWORD_CHANGE: ${SMS_TEMPLATE_PASSWORD_CHANGE:}
+    hash-pepper: ${SMS_HASH_PEPPER:}
+    # 生产环境默认不回显验证码：即使误开演示通道也不会把验证码交给客户端
+    demo-echo-code: ${SMS_DEMO_ECHO_CODE:false}
+    # 生产环境使用演示通道（只记日志、不真发短信）必须显式打开，否则启动即失败
+    allow-demo: ${SMS_ALLOW_DEMO:false}

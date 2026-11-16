@@ -1,0 +1,44 @@
+<view class="page">
+  <view class="card"><view class="grid-item" bindtap="go" data-url="/pages/services/index">社区服务工作台 · 房屋切换 / 认证 / 消息</view></view>
+  <view class="hero">
+    <view class="kicker">住户服务</view>
+    <view class="hero-title">{{siteTitle}}</view>
+    <view class="hero-sub">{{hello}}</view>
+  </view>
+
+  <view class="stats">
+    <view class="stat">
+      <view class="stat-num">{{stats.unpaidBills}}</view>
+      <view class="stat-label">待缴账单</view>
+    </view>
+    <view class="stat">
+      <view class="stat-num">{{stats.pendingRepairs}}</view>
+      <view class="stat-label">进行中报修</view>
+    </view>
+    <view class="stat">
+      <view class="stat-num">{{stats.pendingComplaints}}</view>
+      <view class="stat-label">待处理投诉</view>
+    </view>
+  </view>
+
+  <view class="grid">
+    <view class="grid-item" bindtap="go" data-url="/pages/room/index"><view class="tile">我的房间</view></view>
+    <view class="grid-item" bindtap="go" data-url="/pages/orders/index"><view class="tile">物业缴费</view></view>
+    <view class="grid-item" bindtap="goTab" data-url="/pages/repair/index"><view class="tile">我要报修</view></view>
+    <view class="grid-item" bindtap="go" data-url="/pages/complaints/index"><view class="tile">投诉建议</view></view>
+    <view class="grid-item" bindtap="goTab" data-url="/pages/community/index"><view class="tile">邻里交流</view></view>
+    <view class="grid-item" bindtap="go" data-url="/pages/profile/index"><view class="tile">个人信息</view></view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">社区公告</view>
+    <view class="row" wx:for="{{notices}}" wx:key="id">
+      <view class="row-main">
+        <view style="font-weight:600">{{item.title}}</view>
+        <view class="hint">{{item.timeText}}</view>
+        <view style="margin-top:8rpx">{{item.content}}</view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{!notices.length}}">暂无公告</view>
+  </view>
+</view>

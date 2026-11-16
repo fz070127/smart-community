@@ -1,0 +1,6 @@
+.page-auth .mark {
+  margin-bottom: 28rpx;
+}
+.page-auth .hero-title {
+  margin-top: 12rpx;
+}

@@ -1,0 +1,20 @@
+<view class="page">
+  <view class="card">
+    <view class="card-title">投诉信息</view>
+    <view class="field">
+      <text class="label">投诉内容</text>
+      <textarea class="textarea" value="{{content}}" placeholder="请填写投诉内容" placeholder-class="ph" bindinput="onContent" />
+    </view>
+    <view class="err">{{err}}</view>
+    <button class="btn btn-brand btn-block" bindtap="add">提交投诉</button>
+  </view>
+  <view class="card" wx:if="{{list.length}}">
+    <view class="row" wx:for="{{list}}" wx:key="id">
+      <view class="row-main">
+        <view>{{item.content}}</view>
+        <view class="hint" wx:if="{{item.reply}}">物业回复：{{item.reply}}</view>
+      </view>
+      <view class="status {{item.status===0 ? 'wait' : 'ok'}}">{{item.statusText}}</view>
+    </view>
+  </view>
+</view>

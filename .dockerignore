@@ -1,0 +1,13 @@
+target
+.idea
+.git
+.gitignore
+uploads
+*.log
+.env
+*.iml
+.vscode
+HELP.md
+deploy/README.md
+miniprogram
+docs

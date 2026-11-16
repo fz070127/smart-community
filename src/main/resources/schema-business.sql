@@ -1,0 +1,63 @@
+CREATE TABLE IF NOT EXISTS community_site (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, name VARCHAR(80) NOT NULL, address VARCHAR(200) NOT NULL DEFAULT '', contact VARCHAR(80) NOT NULL DEFAULT '', status INT NOT NULL DEFAULT 1,
+ UNIQUE KEY uk_community_name(name)
+);
+CREATE TABLE IF NOT EXISTS building (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, community_id BIGINT NOT NULL, name VARCHAR(30) NOT NULL,
+ UNIQUE KEY uk_building(community_id,name)
+);
+CREATE TABLE IF NOT EXISTS property_scope (
+ property_user_id BIGINT NOT NULL, community_id BIGINT NOT NULL,
+ PRIMARY KEY(property_user_id,community_id)
+);
+CREATE TABLE IF NOT EXISTS house_membership (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, community_id BIGINT NOT NULL, user_id BIGINT NOT NULL, house_id BIGINT NOT NULL,
+ relation VARCHAR(20) NOT NULL DEFAULT 'OWNER', status INT NOT NULL DEFAULT 0, expires_at DATETIME NULL,
+ reason VARCHAR(500) NOT NULL DEFAULT '', approved_at DATETIME NULL, create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ UNIQUE KEY uk_member(user_id,house_id), INDEX idx_membership_scope(community_id,status)
+);
+CREATE TABLE IF NOT EXISTS work_order_event (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, community_id BIGINT NOT NULL, kind VARCHAR(20) NOT NULL, order_id BIGINT NOT NULL,
+ actor_id BIGINT NOT NULL, actor_role VARCHAR(30) NOT NULL, action VARCHAR(30) NOT NULL, content VARCHAR(1000) NOT NULL,
+ create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, INDEX idx_order(community_id,kind,order_id)
+);
+CREATE TABLE IF NOT EXISTS fee_rule (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, community_id BIGINT NOT NULL, name VARCHAR(50) NOT NULL, price DECIMAL(12,2) NOT NULL,
+ basis VARCHAR(20) NOT NULL DEFAULT 'HOUSE', status INT NOT NULL DEFAULT 1, UNIQUE KEY uk_rule(community_id,name)
+);
+CREATE TABLE IF NOT EXISTS payment_record (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, community_id BIGINT NOT NULL, bill_id BIGINT NOT NULL, user_id BIGINT NOT NULL,
+ amount DECIMAL(12,2) NOT NULL, method VARCHAR(30) NOT NULL DEFAULT 'VIRTUAL', receipt_no VARCHAR(80) NOT NULL,
+ paid_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, UNIQUE KEY uk_payment_bill(bill_id), UNIQUE KEY uk_receipt(receipt_no)
+);
+CREATE TABLE IF NOT EXISTS resident_message (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, community_id BIGINT NOT NULL, user_id BIGINT NOT NULL, title VARCHAR(100) NOT NULL,
+ content VARCHAR(500) NOT NULL, object_type VARCHAR(30) NOT NULL, object_id BIGINT NOT NULL, event_key VARCHAR(100) NOT NULL,
+ read_at DATETIME NULL, create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ UNIQUE KEY uk_message(user_id,event_key), INDEX idx_message(community_id,user_id)
+);
+CREATE TABLE IF NOT EXISTS notice_receipt (
+ notice_id BIGINT NOT NULL, user_id BIGINT NOT NULL, community_id BIGINT NOT NULL, read_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ PRIMARY KEY(notice_id,user_id)
+);
+CREATE TABLE IF NOT EXISTS content_report (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, community_id BIGINT NOT NULL, user_id BIGINT NOT NULL, kind VARCHAR(20) NOT NULL,
+ object_id BIGINT NOT NULL, reason VARCHAR(500) NOT NULL, status INT NOT NULL DEFAULT 0, resolution VARCHAR(500) NOT NULL DEFAULT '',
+ handled_by BIGINT NULL, create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ UNIQUE KEY uk_report(user_id,kind,object_id)
+);
+CREATE TABLE IF NOT EXISTS facility (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, community_id BIGINT NOT NULL, name VARCHAR(80) NOT NULL, location VARCHAR(120) NOT NULL,
+ category VARCHAR(30) NOT NULL, status INT NOT NULL DEFAULT 1, UNIQUE KEY uk_facility(community_id,name,location)
+);
+CREATE TABLE IF NOT EXISTS inspection_task (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, community_id BIGINT NOT NULL, facility_id BIGINT NOT NULL, handler_user BIGINT NOT NULL,
+ due_at DATETIME NOT NULL, status INT NOT NULL DEFAULT 0, result_text VARCHAR(1000) NOT NULL DEFAULT '', img_url VARCHAR(500) NOT NULL DEFAULT '',
+ repair_id BIGINT NULL, finish_time DATETIME NULL, create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS business_audit (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, community_id BIGINT NOT NULL, actor_id BIGINT NOT NULL, actor_role VARCHAR(30) NOT NULL,
+ action VARCHAR(50) NOT NULL, object_type VARCHAR(30) NOT NULL, object_id BIGINT NOT NULL, detail VARCHAR(1500) NOT NULL,
+ create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, INDEX idx_audit(community_id,object_type,object_id)
+);
+CREATE TABLE IF NOT EXISTS business_migration (version VARCHAR(50) PRIMARY KEY, applied_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP);

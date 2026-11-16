@@ -1,0 +1,4 @@
+.service-tabs {display:flex;gap:12rpx;padding:24rpx 0;white-space:nowrap;}
+.service-tabs button {font-size:26rpx;min-width:160rpx;background:#fff;color:#44535e;padding:16rpx;}
+.service-tabs .selected {background:#176b5b;color:#fff;}
+.card .picker,.card .input,.card .textarea,.card button {margin-bottom:16rpx;}

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "住户注册",
+  "usingComponents": {
+    "profile-form": "/components/profile-form/index"
+  }
+}

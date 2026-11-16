@@ -1,0 +1,53 @@
+<view class="page">
+  <view class="card">
+    <view class="card-title">提交报修</view>
+    <view class="field">
+      <text class="label">报修类型</text>
+      <picker range="{{repairTypes}}" bindchange="onType">
+        <view class="picker">{{form.repairType || '请选择报修类型'}}</view>
+      </picker>
+    </view>
+    <view class="field">
+      <text class="label">问题描述</text>
+      <input class="input" placeholder-class="ph" value="{{form.description}}" placeholder="请描述问题" bindinput="onDesc" />
+    </view>
+    <view class="field">
+      <text class="label">现场照片（选填）</text>
+      <button class="btn btn-ghost" bindtap="pick">选择照片</button>
+      <image wx:if="{{preview}}" class="thumb" src="{{preview}}" mode="aspectFill" />
+    </view>
+    <view class="err">{{err}}</view>
+    <button class="btn btn-brand btn-block" loading="{{saving}}" bindtap="add">提交报修</button>
+  </view>
+
+  <view class="card">
+    <view class="card-title">我的报修</view>
+    <view class="row" wx:for="{{list}}" wx:key="id" bindtap="open" data-id="{{item.id}}" data-status="{{item.status}}">
+      <view class="row-main">
+        <view>{{item.repairType}} · {{item.description}}</view>
+        <view class="hint">{{item.timeText}}{{item.status===2 ? '（点击查看反馈）' : ''}}</view>
+        <view class="hint" wx:if="{{item.status===2}}">
+          <text wx:if="{{item.evaluate}}">已评价 {{item.evaluate}} 分</text>
+          <view wx:else class="stars">
+            <text>满意度 </text>
+            <text class="star" wx:for="{{stars}}" wx:for-item="n" wx:key="*this" catchtap="rate" data-id="{{item.id}}" data-score="{{n}}">{{n}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="status {{item.status===0 ? 'wait' : 'ok'}}">{{item.statusText}}</view>
+    </view>
+    <view class="empty" wx:if="{{!list.length}}">暂无报修</view>
+  </view>
+
+  <view class="mask" wx:if="{{detail}}" catchtap="close">
+    <view class="modal" catchtap="noop">
+      <view class="card-title">物业反馈</view>
+      <view class="hint" wx:if="{{detail.imgUrl}}">住户提交照片</view>
+      <image wx:if="{{detail.imgUrl}}" class="thumb wide" src="{{detail.imgUrl}}" mode="widthFix" />
+      <view>{{detail.feedbackText || '暂无文字反馈'}}</view>
+      <view class="hint" wx:if="{{detail.feedbackImg}}">物业反馈照片</view>
+      <image wx:if="{{detail.feedbackImg}}" class="thumb wide" src="{{detail.feedbackImg}}" mode="widthFix" />
+      <button class="btn btn-ghost btn-block" style="margin-top:20rpx" bindtap="close">关闭</button>
+    </view>
+  </view>
+</view>

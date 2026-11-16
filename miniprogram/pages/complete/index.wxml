@@ -1,0 +1,8 @@
+<view class="page">
+  <view class="hero">
+    <view class="kicker">住户服务</view>
+    <view class="hero-title">完善资料</view>
+    <view class="hero-sub">完善房屋信息后即可使用报修、缴费等服务。</view>
+  </view>
+  <profile-form id="form" mode="complete" submit-text="保存并进入" bindsubmit="onSubmit" />
+</view>

@@ -1,0 +1,79 @@
+<view class="card">
+  <view class="field" wx:if="{{mode !== 'complete'}}">
+    <text class="label">登录账号</text>
+    <input class="input" placeholder-class="ph" value="{{form.username}}" placeholder="设置登录账号" bindinput="setVal" data-key="username" />
+  </view>
+  <view class="field" wx:if="{{mode !== 'complete'}}">
+    <text class="label">登录密码</text>
+    <input class="input" placeholder-class="ph" password value="{{form.password}}" placeholder="设置登录密码" bindinput="setVal" data-key="password" />
+  </view>
+
+  <view class="card-title">我的房间</view>
+  <view class="hint">提交后由物业审核房屋认证，审核通过后使用服务。</view>
+  <picker range="{{catalog}}" range-key="label" value="{{houseIndex}}" bindchange="chooseHouse"><view class="picker">{{houseLabel}}</view></picker>
+  <view class="field {{warn.buildingOwner ? 'warn' : ''}}">
+    <text class="label">住户姓名</text>
+    <input class="input" placeholder-class="ph" value="{{form.buildingOwner}}" maxlength="20" placeholder="请输入住户姓名" bindinput="onHan" data-key="buildingOwner" />
+    <view class="hint">仅可输入汉字，需 2～20 个字</view>
+  </view>
+  <view class="field">
+    <text class="label">单元楼号</text>
+    <input class="input" placeholder-class="ph" value="{{form.buildingNo}}" placeholder="楼号" bindinput="setVal" data-key="buildingNo" />
+  </view>
+  <view class="field">
+    <text class="label">单元</text>
+    <input class="input" placeholder-class="ph" value="{{form.unit}}" placeholder="单元" bindinput="setVal" data-key="unit" />
+  </view>
+  <view class="field">
+    <text class="label">门牌号</text>
+    <input class="input" placeholder-class="ph" value="{{form.roomNum}}" placeholder="房号" bindinput="setVal" data-key="roomNum" />
+  </view>
+  <view class="field {{warn.phone ? 'warn' : ''}}">
+    <text class="label">联系电话</text>
+    <input class="input" placeholder-class="ph" type="number" maxlength="11" value="{{form.phone}}" placeholder="11 位手机号" bindinput="onDigit" data-key="phone" data-max="11" />
+    <view class="hint">仅可输入数字，必须是 11 位</view>
+  </view>
+  <view class="field" wx:if="{{mode !== 'complete'}}">
+    <text class="label">短信验证码</text>
+    <view class="code-row">
+      <input class="input" placeholder-class="ph" type="number" maxlength="6" value="{{form.code}}" placeholder="6 位验证码" bindinput="setVal" data-key="code" />
+      <button class="btn btn-ghost" size="mini" disabled="{{sending || cool > 0}}" bindtap="sendCode">{{sendText}}</button>
+    </view>
+    <view class="hint">注册需要手机短信验证码，请先点击右侧按钮获取</view>
+  </view>
+  <view class="field {{warn.emergencyPhone ? 'warn' : ''}}">
+    <text class="label">紧急联系电话</text>
+    <input class="input" placeholder-class="ph" type="number" maxlength="11" value="{{form.emergencyPhone}}" placeholder="11 位手机号" bindinput="onDigit" data-key="emergencyPhone" data-max="11" />
+    <view class="hint">仅可输入数字，必须是 11 位</view>
+  </view>
+  <view class="field">
+    <text class="label">邮箱</text>
+    <input class="input" placeholder-class="ph" value="{{form.email}}" placeholder="name@example.com" bindinput="setVal" data-key="email" />
+  </view>
+
+  <view class="card-title">个人信息</view>
+  <view class="field">
+    <text class="label">入住时间</text>
+    <picker mode="date" value="{{form.checkInTime}}" bindchange="onDate">
+      <view class="picker">{{form.checkInTime || '请选择日期'}}</view>
+    </picker>
+  </view>
+  <view class="field">
+    <text class="label">房间面积</text>
+    <input class="input" placeholder-class="ph" type="digit" value="{{form.area}}" placeholder="平方米" bindinput="setVal" data-key="area" />
+  </view>
+  <view class="field {{warn.ownerName ? 'warn' : ''}}">
+    <text class="label">房主姓名</text>
+    <input class="input" placeholder-class="ph" value="{{form.ownerName}}" maxlength="20" placeholder="请输入房主姓名" bindinput="onHan" data-key="ownerName" />
+    <view class="hint">仅可输入汉字，需 2～20 个字</view>
+  </view>
+  <view class="field {{warn.idCard ? 'warn' : ''}}">
+    <text class="label">房主身份证号</text>
+    <input class="input" placeholder-class="ph" type="text" maxlength="21" value="{{form.idCard}}" placeholder="18位身份证号，末位可X" bindinput="onDigit" data-key="idCard" data-max="21" />
+    <view class="hint">仅可输入数字，需18位，末位可X</view>
+  </view>
+
+  <view class="hint" wx:if="{{hint}}">{{hint}}</view>
+  <view class="err">{{err}}</view>
+  <button class="btn btn-brand btn-block" loading="{{loading}}" bindtap="submit">{{submitText}}</button>
+</view>

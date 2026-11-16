@@ -1,0 +1,8 @@
+<view class="page">
+  <view class="hero">
+    <view class="kicker">住户服务</view>
+    <view class="hero-title">住户注册</view>
+    <view class="hero-sub">请完整填写房屋与个人信息。提交后资料将锁定。</view>
+  </view>
+  <profile-form id="form" mode="register" submit-text="提交并注册" bindsubmit="onSubmit" />
+</view>

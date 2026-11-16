@@ -1,0 +1,30 @@
+<view class="page-auth">
+  <view class="mark">户</view>
+  <view class="kicker">住户服务</view>
+  <view class="hero-title">{{siteTitle}}</view>
+  <view class="hero-sub">{{siteSubtitle}}</view>
+
+  <view class="card">
+    <view class="card-title">微信登录</view>
+    <view class="hint">已绑定住户账号时可直接进入</view>
+    <button class="btn btn-brand btn-block" style="margin-top:20rpx" loading="{{wxLoading}}" bindtap="wxLogin">微信一键登录</button>
+  </view>
+
+  <view class="card">
+    <view class="card-title">账号登录</view>
+    <view class="field">
+      <text class="label">账号</text>
+      <input class="input" value="{{username}}" placeholder="请输入住户账号" placeholder-class="ph" bindinput="onUser" />
+    </view>
+    <view class="field">
+      <text class="label">密码</text>
+      <input class="input" password value="{{password}}" placeholder="请输入密码" placeholder-class="ph" bindinput="onPass" />
+    </view>
+    <view class="err">{{err}}</view>
+    <button class="btn btn-brand btn-block" loading="{{loading}}" bindtap="accountLogin">登录</button>
+    <view class="btn-row">
+      <button class="btn btn-ghost" bindtap="goRegister">住户注册</button>
+      <button class="btn btn-ghost" bindtap="goForgot">忘记密码</button>
+    </view>
+  </view>
+</view>

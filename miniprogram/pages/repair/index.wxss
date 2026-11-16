@@ -1,0 +1,34 @@
+.stars {
+  margin-top: 8rpx;
+}
+.star {
+  display: inline-block;
+  margin-right: 12rpx;
+  padding: 4rpx 14rpx;
+  background: #f2f3f5;
+  border-radius: 10rpx;
+}
+.mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+.modal {
+  width: 86%;
+  max-height: 80vh;
+  overflow: auto;
+  padding: 32rpx;
+  background: #fff;
+  border-radius: 24rpx;
+}
+.thumb.wide {
+  width: 100%;
+  height: auto;
+}

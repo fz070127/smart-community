@@ -1,0 +1,28 @@
+<view class="page-auth">
+  <view class="hero-title">找回密码</view>
+  <view class="hero-sub">验证码将发送到注册时填写的联系电话。</view>
+  <view class="card">
+    <view class="field {{warnPhone ? 'warn' : ''}}">
+      <text class="label">联系电话</text>
+      <input class="input" placeholder-class="ph" type="number" maxlength="11" value="{{phone}}" placeholder="11 位手机号" bindinput="onPhone" />
+    </view>
+    <view class="field">
+      <text class="label">验证码</text>
+      <view class="toolbar">
+        <input class="input" placeholder-class="ph" type="number" maxlength="6" value="{{code}}" placeholder="6 位验证码" bindinput="onCode" />
+        <button class="btn btn-ghost" disabled="{{sending || cool > 0}}" bindtap="send">{{sendText}}</button>
+      </view>
+    </view>
+    <view class="field">
+      <text class="label">新密码</text>
+      <input class="input" placeholder-class="ph" password value="{{password}}" placeholder="6～32 位" bindinput="onPass" />
+    </view>
+    <view class="field">
+      <text class="label">确认新密码</text>
+      <input class="input" placeholder-class="ph" password value="{{confirm}}" placeholder="再次输入" bindinput="onConfirm" />
+    </view>
+    <view class="hint" wx:if="{{hint}}">{{hint}}</view>
+    <view class="err">{{err}}</view>
+    <button class="btn btn-brand btn-block" loading="{{loading}}" bindtap="reset">重置密码</button>
+  </view>
+</view>

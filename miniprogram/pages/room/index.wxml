@@ -1,0 +1,24 @@
+<view class="page">
+  <view class="card">
+    <view class="card-title">我的房间</view>
+    <view class="field"><text class="label">住户姓名</text><view class="input locked">{{p.buildingOwner}}</view></view>
+    <view class="field"><text class="label">单元楼号</text><view class="input locked">{{p.buildingNo}}</view></view>
+    <view class="field"><text class="label">单元</text><view class="input locked">{{p.unit}}</view></view>
+    <view class="field"><text class="label">门牌号</text><view class="input locked">{{p.roomNum}}</view></view>
+    <view class="field"><text class="label">联系电话</text><view class="input locked">{{p.phone}}</view></view>
+    <view class="field"><text class="label">紧急联系电话</text><view class="input locked">{{p.emergencyPhone}}</view></view>
+    <view class="field"><text class="label">邮箱</text><view class="input locked">{{p.email}}</view></view>
+    <view class="hint">以上信息注册后锁定。剩余修改次数：{{p.modifyQuota || 0}}</view>
+  </view>
+  <view class="card">
+    <view class="card-title">社区公告</view>
+    <view class="row" wx:for="{{notices}}" wx:key="id">
+      <view class="row-main">
+        <view style="font-weight:600">{{item.title}}</view>
+        <view class="hint">{{item.timeText}}</view>
+        <view style="margin-top:8rpx">{{item.content}}</view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{!notices.length}}">暂无公告</view>
+  </view>
+</view>

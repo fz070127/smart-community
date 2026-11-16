@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
+  <title>智慧社区</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='13' fill='%23f5f5f7' font-family='-apple-system,PingFang SC,sans-serif'%3E社%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/css/app.css?v=20260930f" />
+</head>
+<body>
+  <script src="/vue/session.js?v=20260901a"></script>
+  <script>clearAllSessions();</script>
+  <div class="page-portal">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+    <header class="portal-bar">
+      <span class="portal-logo">智慧社区</span>
+    </header>
+    <main class="portal">
+      <p class="portal-kicker">Community</p>
+      <h1>请选择进入的系统</h1>
+      <div class="portal-grid">
+        <a class="portal-card tone-admin" href="/admin/">
+          <span class="portal-icon">管</span>
+          <h2>超级管理</h2>
+          <p>物业授权、住户次数与系统配置</p>
+          <span class="portal-go">进入</span>
+        </a>
+        <a class="portal-card tone-property" href="/property/">
+          <span class="portal-icon">物</span>
+          <h2>物业管理</h2>
+          <p>住户服务、报修投诉与社区运营</p>
+          <span class="portal-go">进入</span>
+        </a>
+        <a class="portal-card tone-resident" href="/resident/">
+          <span class="portal-icon">户</span>
+          <h2>住户服务</h2>
+          <p>房间资料、缴费报修与邻里交流</p>
+          <span class="portal-go">进入</span>
+        </a>
+      </div>
+    </main>
+  </div>
+  <footer class="site-beian">
+    <span>© 2026 智慧社区</span>
+    <span class="beian-sep">·</span>
+    <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">辽ICP备2026022527号</a>
+    <span class="beian-sep">·</span>
+    <a href="https://beian.mps.gov.cn/#/query/webSearch?code=21011102000426" target="_blank" rel="noopener noreferrer"><img src="/beian/gongan.svg" alt="" width="14" height="14">辽公网安备21011102000426号</a>
+  </footer>
+</body>
+</html>

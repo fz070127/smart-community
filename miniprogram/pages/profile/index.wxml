@@ -1,0 +1,39 @@
+<view class="page">
+  <view class="card">
+    <view class="card-title">个人信息</view>
+    <view class="field">
+      <text class="label">入住时间</text>
+      <picker wx:if="{{!locked}}" mode="date" value="{{form.checkInTime}}" bindchange="onDate">
+        <view class="picker">{{form.checkInTime || '请选择'}}</view>
+      </picker>
+      <view wx:else class="input locked">{{form.checkInTime}}</view>
+    </view>
+    <view class="field">
+      <text class="label">房间面积</text>
+      <input class="input {{locked ? 'locked' : ''}}" placeholder-class="ph" disabled="{{locked}}" value="{{form.area}}" bindinput="setVal" data-key="area" />
+    </view>
+    <view class="field {{!locked && warn.ownerName ? 'warn' : ''}}">
+      <text class="label">房主姓名</text>
+      <input class="input {{locked ? 'locked' : ''}}" placeholder-class="ph" disabled="{{locked}}" maxlength="20" value="{{form.ownerName}}" bindinput="onHan" data-key="ownerName" />
+      <view class="hint" wx:if="{{!locked}}">仅可输入汉字，需 2～20 个字</view>
+    </view>
+    <view class="field {{!locked && warn.idCard ? 'warn' : ''}}">
+      <text class="label">房主身份证号</text>
+      <input wx:if="{{!locked}}" class="input" placeholder-class="ph" type="text" maxlength="21" value="{{form.idCard}}" bindinput="onDigit" data-key="idCard" data-max="21" />
+      <view wx:else class="input locked">{{form.idCardMasked}}</view>
+      <view class="hint" wx:if="{{!locked}}">仅可输入数字，需18位，末位可X</view>
+    </view>
+    <view class="field {{!locked && warn.phone ? 'warn' : ''}}">
+      <text class="label">联系电话</text>
+      <input class="input {{locked ? 'locked' : ''}}" placeholder-class="ph" disabled="{{locked}}" type="number" maxlength="11" value="{{form.phone}}" bindinput="onDigit" data-key="phone" data-max="11" />
+      <view class="hint" wx:if="{{!locked}}">仅可输入数字，必须是 11 位</view>
+    </view>
+    <view class="field">
+      <text class="label">邮箱</text>
+      <input class="input {{locked ? 'locked' : ''}}" placeholder-class="ph" disabled="{{locked}}" value="{{form.email}}" bindinput="setVal" data-key="email" />
+    </view>
+    <view class="hint">身份证号仅显示前六位与后两位。剩余修改次数：{{form.modifyQuota || 0}}</view>
+    <view class="err">{{err}}</view>
+    <button wx:if="{{!locked}}" class="btn btn-brand btn-block" bindtap="save">保存修改（消耗 1 次）</button>
+  </view>
+</view>

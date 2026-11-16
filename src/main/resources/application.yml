@@ -1,0 +1,109 @@
+server:
+  port: ${SERVER_PORT:8080}
+  forward-headers-strategy: framework
+  shutdown: graceful
+  error:
+    whitelabel:
+      enabled: false
+spring:
+  config:
+    # 本地密钥放在项目根目录的 application-local.yml（已被 .gitignore 排除），
+    # 用 file: 导入可以保证它不会被 maven 打进 jar 里随制品外泄。
+    import: optional:file:./application-local.yml
+    # 注意：import 进来的文档优先级高于本文件。不要把 application-local.yml 传到服务器，
+    # 它里面的 provider: demo 会覆盖真实短信配置。prod 已显式重述短信配置兜底，
+    # 且 SmsChannelStartupCheck 会在 prod 下遇到 demo 通道时直接让启动失败，不会再静默失效。
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+  datasource:
+    dynamic:
+      primary: resident
+      strict: false
+      datasource:
+        admin:
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/smart_community_admin?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=utf8&useSSL=${MYSQL_SSL:false}&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+          username: ${MYSQL_USERNAME:root}
+          password: ${MYSQL_PASSWORD}
+        property:
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/smart_community_property?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=utf8&useSSL=${MYSQL_SSL:false}&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+          username: ${MYSQL_USERNAME:root}
+          password: ${MYSQL_PASSWORD}
+        resident:
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/smart_community_resident?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=utf8&useSSL=${MYSQL_SSL:false}&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+          username: ${MYSQL_USERNAME:root}
+          password: ${MYSQL_PASSWORD}
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    serialization:
+      write-dates-as-timestamps: false
+  sql:
+    init:
+      mode: never
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
+community:
+  jwt:
+    secret: ${JWT_SECRET}
+    expire-hours: ${JWT_EXPIRE_HOURS:24}
+  upload-dir: ${UPLOAD_DIR:uploads}
+  cors:
+    origins: ${CORS_ORIGINS:*}
+  wechat:
+    app-id: ${WX_APPID:wx1bc5cf6b36434d04}
+    app-secret: ${WX_SECRET:}
+    dev-login: ${WX_DEV_LOGIN:false}
+  sms:
+    # auto：按模板 CODE 格式识别（SMS_ 开头走短信服务，纯数字走号码认证服务）
+    # 也可显式指定：dysms（短信服务，需企业认证自申请签名模板）| pnvs（号码认证服务，个人账号用赠送签名模板）| demo（只打印日志）
+    provider: ${SMS_PROVIDER:auto}
+    # 凭证一律从环境变量读取，仓库里不出现任何明文
+    access-key-id: ${SMS_ACCESS_KEY_ID:}
+    access-key-secret: ${SMS_ACCESS_KEY_SECRET:}
+    region-id: ${SMS_REGION_ID:cn-hangzhou}
+    endpoint: ${SMS_ENDPOINT:dysmsapi.aliyuncs.com}
+    pnvs-endpoint: ${SMS_PNVS_ENDPOINT:dypnsapi.aliyuncs.com}
+    # dysms 填自己申请并通过审核的签名；pnvs 必须填控制台的"赠送签名"（需与赠送模板配套）
+    sign-name: ${SMS_SIGN_NAME:}
+    # pnvs 专用：方案名称，留空表示使用"默认方案"
+    scheme-name: ${SMS_SCHEME_NAME:}
+    # 每个业务场景对应一个模板 CODE：dysms 填 SMS_xxx；pnvs 填 100001 这类赠送模板 CODE
+    templates:
+      REGISTER: ${SMS_TEMPLATE_REGISTER:}
+      LOGIN: ${SMS_TEMPLATE_LOGIN:}
+      RESET_PASSWORD: ${SMS_TEMPLATE_RESET_PASSWORD:}
+      BIND_PHONE: ${SMS_TEMPLATE_BIND_PHONE:}
+      PASSWORD_CHANGE: ${SMS_TEMPLATE_PASSWORD_CHANGE:}
+    code-length: ${SMS_CODE_LENGTH:6}
+    expire-seconds: ${SMS_EXPIRE_SECONDS:300}
+    resend-seconds: ${SMS_RESEND_SECONDS:60}
+    max-tries: ${SMS_MAX_TRIES:5}
+    phone-hourly-limit: ${SMS_PHONE_HOURLY_LIMIT:5}
+    phone-daily-limit: ${SMS_PHONE_DAILY_LIMIT:10}
+    ip-minute-limit: ${SMS_IP_MINUTE_LIMIT:6}
+    ip-hourly-limit: ${SMS_IP_HOURLY_LIMIT:20}
+    # 演示通道是否把验证码回显给前端；接真实短信后此开关无效，验证码永不回显
+    demo-echo-code: ${SMS_DEMO_ECHO_CODE:true}
+    # prod 下允许使用演示通道；默认禁止，配置被覆盖成 demo 时宁可启动失败
+    allow-demo: ${SMS_ALLOW_DEMO:false}
+    # 必须携带验证码才能完成的场景；未列出的场景不强制，但传了验证码一定会被校验
+    required-scenes: ${SMS_REQUIRED_SCENES:REGISTER,BIND_PHONE,PASSWORD_CHANGE}
+    # 验证码入库摘要的加盐值，生产建议用环境变量提供
+    hash-pepper: ${SMS_HASH_PEPPER:}
+  db:
+    legacy-url: ${MYSQL_LEGACY_URL:jdbc:mysql://localhost:3306/smart-community?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true}
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD}
+mybatis-plus:
+  type-aliases-package: com.community.entity
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+      table-underline: true

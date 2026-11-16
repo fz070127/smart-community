@@ -1,0 +1,11 @@
+.user {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+.user-meta {
+  flex: 1;
+}
+.user .hero-title {
+  font-size: 36rpx;
+}

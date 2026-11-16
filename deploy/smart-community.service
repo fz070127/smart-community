@@ -1,0 +1,17 @@
+[Unit]
+Description=Smart Community
+After=network.target mysql.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/smart-community
+EnvironmentFile=/opt/smart-community/.env
+Environment=SPRING_PROFILES_ACTIVE=prod
+Environment=UPLOAD_DIR=/opt/smart-community/uploads
+ExecStart=/usr/bin/java -Xms256m -Xmx512m -jar /opt/smart-community/smart-community-1.0.0.jar
+SuccessExitStatus=143
+Restart=always
+RestartSec=8
+
+[Install]
+WantedBy=multi-user.target

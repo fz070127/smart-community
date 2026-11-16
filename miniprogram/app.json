@@ -1,0 +1,59 @@
+{
+  "pages": [
+    "pages/login/index",
+    "pages/home/index",
+    "pages/repair/index",
+    "pages/community/index",
+    "pages/mine/index",
+    "pages/register/index",
+    "pages/forgot/index",
+    "pages/complete/index",
+    "pages/bind/index",
+    "pages/room/index",
+    "pages/orders/index",
+    "pages/complaints/index",
+    "pages/profile/index",
+    "pages/services/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "智慧社区",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#eef1f6",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#8e8e93",
+    "selectedColor": "#0071e3",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页",
+        "iconPath": "assets/tab-home.png",
+        "selectedIconPath": "assets/tab-home-on.png"
+      },
+      {
+        "pagePath": "pages/repair/index",
+        "text": "报修",
+        "iconPath": "assets/tab-repair.png",
+        "selectedIconPath": "assets/tab-repair-on.png"
+      },
+      {
+        "pagePath": "pages/community/index",
+        "text": "邻里",
+        "iconPath": "assets/tab-community.png",
+        "selectedIconPath": "assets/tab-community-on.png"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的",
+        "iconPath": "assets/tab-mine.png",
+        "selectedIconPath": "assets/tab-mine-on.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,30 @@
+<view class="page">
+  <view class="hero user">
+    <view class="mark">户</view>
+    <view class="user-meta">
+      <view class="hero-title">{{name}}</view>
+      <view class="hero-sub">{{username}} · 社区住户</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="cell" bindtap="go" data-url="/pages/services/index"><text>社区服务工作台 · 房屋认证与消息</text><text class="arrow">›</text></view>
+    <view class="cell" bindtap="go" data-url="/pages/room/index">
+      <text>我的房间</text><text class="arrow">›</text>
+    </view>
+    <view class="cell" bindtap="go" data-url="/pages/orders/index">
+      <text>订单信息</text><text class="arrow">›</text>
+    </view>
+    <view class="cell" bindtap="go" data-url="/pages/complaints/index">
+      <text>投诉信息</text><text class="arrow">›</text>
+    </view>
+    <view class="cell" bindtap="go" data-url="/pages/profile/index">
+      <text>个人信息</text><text class="arrow">›</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="cell" bindtap="go" data-url="/pages/services/index"><text>社区服务工作台 · 房屋认证与消息</text><text class="arrow">›</text></view>
+    <button class="btn btn-ghost btn-block" bindtap="logout">退出登录</button>
+  </view>
+</view>

@@ -1,0 +1,32 @@
+<view class="page">
+  <view class="card">
+    <view class="card-title">住户交流</view>
+    <view class="hint">其他住户发布后会自动出现在这里。</view>
+    <textarea class="textarea" value="{{content}}" placeholder="发表言论" placeholder-class="ph" bindinput="onContent" maxlength="300" />
+    <view class="err">{{err}}</view>
+    <button class="btn btn-brand btn-block" bindtap="add">发布</button>
+  </view>
+
+  <view class="card" wx:for="{{list}}" wx:key="id">
+    <view class="post-meta">
+      {{item.authorName}} · {{item.timeText}}
+      <text class="fresh" wx:if="{{item.fresh}}"> · 刚刚</text>
+    </view>
+    <view>{{item.content}}</view>
+    <view class="btn-row">
+      <button class="btn btn-ghost" catchtap="like" data-id="{{item.id}}">{{item.liked ? '已赞' : '点赞'}} {{item.likeCount || 0}}</button>
+      <button class="btn btn-ghost" catchtap="toggle" data-id="{{item.id}}">评论</button>
+    </view>
+    <view wx:if="{{item.showComments}}">
+      <view class="comment" wx:for="{{item.comments}}" wx:for-item="c" wx:key="id">
+        <view><text style="font-weight:600">{{c.authorName}}</text><text class="hint"> {{c.timeText}}</text></view>
+        <view>{{c.content}}</view>
+      </view>
+      <view class="toolbar" style="margin-top:16rpx">
+        <input class="input" placeholder-class="ph" value="{{item.draft}}" placeholder="写下评论" bindinput="onDraft" data-id="{{item.id}}" />
+        <button class="btn btn-brand" catchtap="comment" data-id="{{item.id}}">发送</button>
+      </view>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{!list.length}}">还没有动态</view>
+</view>

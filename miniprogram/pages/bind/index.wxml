@@ -1,0 +1,17 @@
+<view class="page-auth">
+  <view class="hero-title">绑定微信</view>
+  <view class="hero-sub">当前微信尚未绑定住户账号。可绑定已有账号，或注册新住户。</view>
+  <view class="card">
+    <view class="field">
+      <text class="label">住户账号</text>
+      <input class="input" placeholder-class="ph" value="{{username}}" placeholder="已有住户账号" bindinput="onUser" />
+    </view>
+    <view class="field">
+      <text class="label">密码</text>
+      <input class="input" placeholder-class="ph" password value="{{password}}" placeholder="账号密码" bindinput="onPass" />
+    </view>
+    <view class="err">{{err}}</view>
+    <button class="btn btn-brand btn-block" loading="{{loading}}" bindtap="bindAccount">绑定并登录</button>
+    <button class="btn btn-ghost btn-block" style="margin-top:16rpx" bindtap="goRegister">没有账号，去注册</button>
+  </view>
+</view>
