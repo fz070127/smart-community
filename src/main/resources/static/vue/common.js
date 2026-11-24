@@ -58,20 +58,12 @@ function createShell(opts) {
         </div>
       </header>
       <main class="main"><router-view /></main>
-      <footer class="site-beian">
-        <span>© 2026 智慧社区</span>
-        <span class="beian-sep">·</span>
-        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">辽ICP备2026022527号</a>
-        <span class="beian-sep">·</span>
-        <a href="https://beian.mps.gov.cn/#/query/webSearch?code=21011102000426" target="_blank" rel="noopener noreferrer"><img src="/beian/gongan.svg" alt="" width="14" height="14">辽公网安备21011102000426号</a>
-      </footer>
     </div>`,
     setup() {
       const s = session();
       const title = ref(opts.defaultTitle);
       const menus = ref(visibleMenus(opts.fallbackMenus || []));
       onMounted(async () => {
-        ensureBeian();
         try {
           const site = await http.get(apiBase() + "/site");
           if (site && site.siteTitle) title.value = site.siteTitle;
@@ -102,18 +94,8 @@ function visibleMenus(list) {
   });
 }
 
-function ensureBeian() {
-  if(document.querySelector(".shell .site-beian")){const duplicate=document.querySelector("body > .site-beian");if(duplicate)duplicate.remove();return;}
-  if (document.querySelector("body > .site-beian")) return;
-  var foot = document.createElement("footer");
-  foot.className = "site-beian";
-  foot.innerHTML = '<span>© 2026 智慧社区</span><span class="beian-sep"> · </span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">辽ICP备2026022527号</a><span class="beian-sep"> · </span><a href="https://beian.mps.gov.cn/#/query/webSearch?code=21011102000426" target="_blank" rel="noopener noreferrer"><img src="/beian/gongan.svg" alt="" width="14" height="14">辽公网安备21011102000426号</a>';
-  document.body.appendChild(foot);
-}
-
 function mountApp(router) {
   createApp({ template: "<router-view />" }).use(router).mount("#app");
-  ensureBeian();
 }
 
 function homeOf() { return '/services'; }

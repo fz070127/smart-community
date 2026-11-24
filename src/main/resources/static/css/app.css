@@ -538,35 +538,30 @@ button, input, select, textarea { font-family: inherit; }
 .page-portal,
 .page-auth,
 .shell {
-  padding-bottom: 56px;
+  padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
 }
 .site-beian {
   position: fixed;
   left: 0;
   right: 0;
-  bottom: 18px;
-  z-index: 10000;
+  bottom: 0;
+  z-index: 30;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
   gap: 0 8px;
-  padding: 0 20px;
-  background: transparent;
-  border: none;
-  color: #8590a6;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+  background: #f7f8fb;
+  color: #65718a;
   font-size: 12px;
   line-height: 20px;
   letter-spacing: 0;
-}
-.site-beian .beian-sep {
-  color: #8590a6;
 }
 .site-beian a {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: #8590a6;
   text-decoration: none;
 }
 .site-beian img {
@@ -602,5 +597,3 @@ button, input, select, textarea { font-family: inherit; }
 .business-metrics dd { margin:8px 0; font-size:24px; font-weight:600; }
 .business-desk dialog { max-width:640px; width:90%; max-height:80vh; overflow:auto; border:1px solid var(--business-stroke); border-radius:8px; padding:24px; }
 @media(max-width:768px) { .business-heading { display:block; } .business-scope label { flex-wrap:wrap; } .business-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } .business-desk .grid-2 { grid-template-columns:1fr; } .business-pager { justify-content:center; } }
-
-.shell > .site-beian { position:static; width:auto; margin:20px 0 0; padding:16px; flex-wrap:wrap; }
